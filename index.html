@@ -87,10 +87,37 @@
   .hero-bg {
     position: absolute;
     inset: 0;
-    background: 
+    background:
       radial-gradient(ellipse 60% 80% at 65% 40%, rgba(212,0,106,0.25) 0%, transparent 60%),
       radial-gradient(ellipse 40% 60% at 80% 70%, rgba(139,0,69,0.3) 0%, transparent 50%),
       linear-gradient(180deg, #0a0205 0%, #070407 40%, #0d0308 100%);
+  }
+
+  .hero-bg video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0.4;
+    filter: saturate(1.2) contrast(1.1);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 65% 40%, rgba(212,0,106,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 70%, rgba(139,0,69,0.4) 0%, transparent 50%),
+      linear-gradient(180deg, rgba(10,2,5,0.6) 0%, rgba(7,4,7,0.5) 40%, rgba(13,3,8,0.7) 100%);
+    z-index: 1;
+    pointer-events: none;
   }
 
   /* Animated mirror shards */
@@ -899,7 +926,11 @@
 
 <!-- ========== HERO ========== -->
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg">
+    <video autoplay loop muted playsinline>
+      <source src="background-video.mov" type="video/mp4">
+    </video>
+  </div>
   <div class="mirror-shards">
     <div class="shard"></div>
     <div class="shard"></div>
